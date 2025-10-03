@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ Thư Viện</title>
+    <link rel="stylesheet" href="/css/home.css"> 
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <ul id="main-nav-list" style="list-style: none; padding: 0; margin: 0; display: flex;">
+                </ul>
+        </div>
+        <div class="navbar-right">
+            <div class="dropdown">
+                <button class="dropbtn" id="profile-dropbtn">
+                    Xin chào, <span id="username-display">Loading...</span>
+                </button>
+                <div class="dropdown-content">
+                    <a href="#" id="profile-button">Thông tin cá nhân</a>
+                    <a href="#" id="logout-button">Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="status-message" class="message"></div> 
+
+        <div id="module-content-container">
+            <p>Đang tải giao diện...</p>
+        </div>
+    </div>
+
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Chỉnh sửa Thông tin</h2>
+            <form id="profile-update-form">
+                <label for="profile-username">Username (Không thể sửa):</label>
+                <input type="text" id="profile-username" disabled><br>
+
+                <label for="profile-fullname">Họ và Tên:</label>
+                <input type="text" id="profile-fullname" required><br>
+
+                <label for="profile-email">Email:</label>
+                <input type="email" id="profile-email"><br>
+
+                <label for="profile-phone">Điện thoại:</label>
+                <input type="text" id="profile-phone"><br>
+
+                <button type="submit">Lưu Thay Đổi</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/home-layout.js"></script> 
+</body>
+
+</html>

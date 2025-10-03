@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ Thư Viện</title>
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="nav-item active" id="nav-books">📚 Sách</a>
+            <a href="#" class="nav-item" id="nav-your-books">📖 Sách của bạn</a>
+        </div>
+        <div class="navbar-right">
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Xin chào, <span id="username-display">Loading...</span>
+                </button>
+                <div class="dropdown-content">
+                    <a href="#" id="profile-button">Thông tin cá nhân</a>
+                    <a href="#" id="logout-button">Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="status-message" class="message"></div>
+
+        <div id="available-books-section">
+            <h2>📚 Sách Có Sẵn Trong Thư Viện</h2>
+            <div id="library-books-container">
+                <p>Đang tải danh sách sách...</p>
+            </div>
+        </div>
+
+        <div id="your-books-section" style="display: none;">
+            <div id="active-loans-section">
+                <h2>📖 Sách Đang Mượn Của Bạn</h2>
+                <div id="active-loans-container">
+                    <p>Đang tải sách bạn đã mượn...</p>
+                </div>
+            </div>
+
+            <div id="returned-loans-section">
+                <h2>📜 Lịch Sử Mượn Sách Đã Trả</h2>
+                <div id="returned-loans-container">
+                    <p>Đang tải lịch sử trả sách...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Chỉnh sửa Thông tin</h2>
+            <form id="profile-update-form">
+                <label for="profile-username">Username (Không thể sửa):</label>
+                <input type="text" id="profile-username" disabled><br>
+
+                <label for="profile-fullname">Họ và Tên:</label>
+                <input type="text" id="profile-fullname" required><br>
+
+                <label for="profile-email">Email:</label>
+                <input type="email" id="profile-email"><br>
+
+                <label for="profile-phone">Điện thoại:</label>
+                <input type="text" id="profile-phone"><br>
+
+                <button type="submit">Lưu Thay Đổi</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+
+</html>

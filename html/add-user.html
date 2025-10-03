@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Người Dùng Mới</title>
+    <link rel="stylesheet" href="/css/add-user.css">
+</head>
+
+<body>
+    <div class="container">
+        <a href="/html/home.html">← Quay lại Dashboard</a>
+        <h1>Thêm Người Dùng Mới</h1>
+
+        <form id="add-form">
+            <label for="add-username">Tên đăng nhập:</label>
+            <input type="text" id="add-username" required><br>
+
+            <label for="add-password">Mật khẩu:</label>
+            <input type="password" id="add-password" required><br>
+
+            <label for="add-fullName">Họ và Tên:</label>
+            <input type="text" id="add-fullName"><br>
+
+            <label for="add-email">Email:</label>
+            <input type="email" id="add-email"><br>
+
+            <label for="add-phone">Số điện thoại:</label>
+            <input type="text" id="add-phone"><br>
+
+            <hr>
+
+            <h3>Quản lý Roles</h3>
+            <div id="current-roles"></div> 
+
+            <label>Thêm Role:</label>
+            <select id="add-role-select"></select>
+            <button type="button" id="add-role-btn">Thêm</button>
+
+            <br><br>
+            <button type="submit">Thêm Người Dùng</button>
+        </form>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="../js/add-user.js"></script>
+</body>
+
+</html>
