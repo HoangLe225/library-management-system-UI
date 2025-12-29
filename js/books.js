@@ -2,7 +2,7 @@
 
 // Lấy thông tin user từ Local Storage
 const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
-const authString = localStorage.getItem('basicAuthToken');
+const authString = localStorage.getItem('jwtToken');
 const userRoles = currentUser.roles || [];
 const isAdmin = userRoles.includes('ROLE_ADMIN');
 
@@ -30,7 +30,7 @@ async function fetchData(url, method = 'GET', body = null) {
             method: method,
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Basic ${authString}`
+                'Authorization': `Bearer ${authString}`
             },
             body: body ? JSON.stringify(body) : null
         });

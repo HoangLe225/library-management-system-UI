@@ -1,7 +1,7 @@
 // TRONG add-user.js
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const authString = localStorage.getItem('basicAuthToken');
+    const authString = localStorage.getItem('jwtToken');
 
     if (!authString) {
         document.getElementById('message').textContent = 'Lỗi: Không tìm thấy thông tin xác thực. Vui lòng đăng nhập lại.';
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function fetchAvailableRoles() {
         try {
             const response = await fetch(rolesApiUrl, {
-                headers: { 'Authorization': `Basic ${authString}` }
+                headers: { 'Authorization': `Bearer ${authString}` }
             });
             if (response.ok) {
                 // Giả sử API trả về các role không có prefix ROLE_
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const response = await fetch(userApiUrl, {
                 method: 'POST', // Thay đổi từ PUT sang POST
                 headers: {
-                    'Authorization': `Basic ${authString}`,
+                    'Authorization': `Bearer ${authString}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(createData)
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     window.location.href = '/html/home.html';
                 }, 1500);
             } else {
-                messageElement.textContent = data.message || 'Lỗi khi thêm người dùng. Tên đăng nhập có thể đã tồn tại.';
+                messageElement.textContent = data.details[0].message || 'Lỗi khi thêm người dùng. Tên đăng nhập có thể đã tồn tại.';
                 messageElement.classList.add('error');
             }
         } catch (error) {

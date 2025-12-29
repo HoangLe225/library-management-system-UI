@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Lấy ID từ URL Query Parameter
     const urlParams = new URLSearchParams(window.location.search);
     const userId = urlParams.get('id');
-    const authString = localStorage.getItem('basicAuthToken');
+    const authString = localStorage.getItem('jwtToken');
 
     if (!userId || !authString) {
         document.getElementById('loading-status').textContent = 'Lỗi: Không tìm thấy ID người dùng hoặc thông tin xác thực.';
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function fetchAvailableRoles() {
         try {
             const response = await fetch(rolesApiUrl, {
-                headers: { 'Authorization': `Basic ${authString}` }
+                headers: { 'Authorization': `Bearer ${authString}` }
             });
             if (response.ok) {
                 availableRoles = await response.json();
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('loading-status').textContent = 'Đang tải dữ liệu...';
         try {
             const response = await fetch(userApiUrl, {
-                headers: { 'Authorization': `Basic ${authString}` }
+                headers: { 'Authorization': `Bearer ${authString}` }
             });
 
             if (response.ok) {
@@ -48,6 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 document.getElementById('edit-id').value = user.id;
                 document.getElementById('edit-username').value = user.username;
                 document.getElementById('user-display-name').textContent = user.username;
+                document.getElementById('edit-password').value = user.password;
                 document.getElementById('edit-fullName').value = user.fullName || '';
                 document.getElementById('edit-email').value = user.email || '';
                 document.getElementById('edit-phone').value = user.phone || '';
@@ -134,7 +135,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const response = await fetch(userApiUrl, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Basic ${authString}`,
+                    'Authorization': `Bearer ${authString}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(updateData)
@@ -150,7 +151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     window.location.href = '/html/home.html';
                 }, 1500);
             } else {
-                messageElement.textContent = data.message || 'Lỗi khi cập nhật.';
+                messageElement.textContent = data.details[0].message || 'Lỗi khi cập nhật.';
                 messageElement.classList.add('error');
             }
         } catch (error) {

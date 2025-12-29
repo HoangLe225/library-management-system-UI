@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- KHỞI TẠO VÀ KIỂM TRA ---
-    const authString = localStorage.getItem('basicAuthToken');
+    const authString = localStorage.getItem('jwtToken');
 
     if (!authString) {
         document.getElementById('message').textContent = 'Lỗi: Không tìm thấy thông tin xác thực. Vui lòng đăng nhập lại.';
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch(bookApiUrl, {
                 method: 'POST', // Thay đổi từ PUT sang POST
                 headers: {
-                    'Authorization': `Basic ${authString}`,
+                    'Authorization': `Bearer ${authString}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(newBookData)
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 1500);
             } else {
                 // Xử lý các lỗi từ Backend (ví dụ: ISBN trùng lặp, lỗi xác thực)
-                messageElement.textContent = data.message || 'Lỗi khi thêm sách mới.';
+                messageElement.textContent = data.details[0].message || 'Lỗi khi thêm sách mới.';
                 messageElement.classList.add('error');
             }
         } catch (error) {

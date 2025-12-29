@@ -7,7 +7,8 @@
 // Nếu home.html không có type="module", giữ DOMContentLoaded như cũ, nhưng import() sẽ vẫn hoạt động.
 
 document.addEventListener('DOMContentLoaded', () => {
-    const authString = localStorage.getItem('basicAuthToken');
+    // const authString = localStorage.getItem('basicAuthToken');
+    const authString = localStorage.getItem('jwtToken');
     const currentUserStr = localStorage.getItem('currentUser');
     
     // 1. KIỂM TRA XÁC THỰC
@@ -42,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: method,
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Basic ${authString}`
+                    'Authorization': `Bearer ${authString}`
                 },
                 body: body ? JSON.stringify(body) : null
             });

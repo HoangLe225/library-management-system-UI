@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // --- KHỞI TẠO VÀ KIỂM TRA ---
     const urlParams = new URLSearchParams(window.location.search);
     const bookId = urlParams.get('id');
-    const authString = localStorage.getItem('basicAuthToken');
+    const authString = localStorage.getItem('jwtToken');
 
     if (!bookId || !authString) {
         document.getElementById('loading-status').textContent = 'Lỗi: Không tìm thấy ID sách hoặc thông tin xác thực.';
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         try {
             const response = await fetch(bookApiUrl, {
-                headers: { 'Authorization': `Basic ${authString}` }
+                headers: { 'Authorization': `Bearer ${authString}` }
             });
 
             if (response.ok) {
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const response = await fetch(bookApiUrl, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Basic ${authString}`,
+                    'Authorization': `Bearer ${authString}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(updateData)
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Backend có thể trả về lỗi 400 nếu Total < Loaned
             if (response.status === 400) {
                  const errorData = await response.json();
-                 messageElement.textContent = errorData.message || 'Lỗi nghiệp vụ khi cập nhật số lượng.';
+                 messageElement.textContent = errorData.details[0].message || 'Lỗi nghiệp vụ khi cập nhật số lượng.';
                  messageElement.classList.add('error');
                  return;
             }
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     window.location.href = '/html/home.html';
                 }, 1500);
             } else {
-                messageElement.textContent = data.message || 'Lỗi khi cập nhật sách.';
+                messageElement.textContent = data.details[0].message || 'Lỗi khi cập nhật sách.';
                 messageElement.classList.add('error');
             }
         } catch (error) {

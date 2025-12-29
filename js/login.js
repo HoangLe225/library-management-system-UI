@@ -9,16 +9,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginUrl = `${API_BASE_URL}/auth/login`;
 
     // --- HÀM HỖ TRỢ: Lấy chi tiết người dùng sau khi xác thực ---
-    async function fetchUserDetails(authString) {
+    // async function fetchUserDetails(authString) {
+    //     const response = await fetch(`${API_BASE_URL}/users/user-details`, {
+    //         method: 'GET',
+    //         headers: {
+    //             'Authorization': `Basic ${authString}` // Sử dụng Token đã tạo để lấy chi tiết
+    //         }
+    //     });
+
+    //     if (response.ok) {
+    //         return await response.json(); // Trả về { id, username, roles, ... }
+    //     } else {
+    //         throw new Error("Không thể tải thông tin người dùng chi tiết.");
+    //     }
+    // }
+
+    // --- HÀM HỖ TRỢ: Lấy chi tiết người dùng bằng JWT ---
+    async function fetchUserDetailsUsingJwt(jwtToken) {
         const response = await fetch(`${API_BASE_URL}/users/user-details`, {
             method: 'GET',
             headers: {
-                'Authorization': `Basic ${authString}` // Sử dụng Token đã tạo để lấy chi tiết
+                'Authorization': `Bearer ${jwtToken}`
             }
         });
 
         if (response.ok) {
-            return await response.json(); // Trả về { id, username, roles, ... }
+            return await response.json();
         } else {
             throw new Error("Không thể tải thông tin người dùng chi tiết.");
         }
@@ -50,14 +66,26 @@ document.addEventListener('DOMContentLoaded', () => {
             // Xử lý phản hồi dựa trên Status Code (response.ok là true nếu status code 200-299)
             if (response.ok) {
                 // Tạo chuỗi Basic Auth Token (cần thiết cho các request tiếp theo)
-                const authString = btoa(username + ':' + password);
+                // const authString = btoa(username + ':' + password);
+
+                // LƯU TRỮ VÀO LOCAL STORAGE
+                // localStorage.setItem('basicAuthToken', authString);
+
+                // Lấy chuỗi jwt token trả về
+                const data = await response.json();
+                
+                const jwtToken = data.token;
+
+                // Lưu token vào localStorage
+                localStorage.setItem('jwtToken', jwtToken);
 
                 try {
                     // 2. GỌI API THỨ HAI ĐỂ LẤY CHI TIẾT USER (ID, ROLES)
-                    const userData = await fetchUserDetails(authString);
+                    // const userData = await fetchUserDetails(authString);
 
-                    // LƯU TRỮ VÀO LOCAL STORAGE
-                    localStorage.setItem('basicAuthToken', authString);
+                    // Gọi API bằng jwt token nhận được
+                    const userData = await fetchUserDetailsUsingJwt(jwtToken);
+
                     // LƯU TRỰC TIẾP DỮ LIỆU USER ĐỂ HOME-LAYOUT.JS CÓ THÔNG TIN
                     localStorage.setItem('currentUser', JSON.stringify({
                         username: userData.username,

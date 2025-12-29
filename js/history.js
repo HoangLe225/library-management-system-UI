@@ -1,7 +1,7 @@
 // history.js (Module 2 - Lịch sử Mượn)
 
 // Lấy thông tin user từ Local Storage
-const authString = localStorage.getItem('basicAuthToken');
+const authString = localStorage.getItem('jwtToken');
 const API_URL = 'http://localhost:8080/api/v1';
 
 // --------------------------------------------------------
@@ -26,7 +26,7 @@ async function fetchData(url, method = 'GET', body = null) {
             method: method,
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Basic ${authString}`
+                'Authorization': `Bearer ${authString}`
             },
             body: body ? JSON.stringify(body) : null
         });

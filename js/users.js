@@ -2,7 +2,7 @@
 
 // Lấy thông tin người dùng từ localStorage (đã được cập nhật trong login.js)
 const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
-const authString = localStorage.getItem('basicAuthToken');
+const authString = localStorage.getItem('jwtToken');
 const userRoles = currentUser.roles || [];
 
 const API_BASE_URL = 'http://localhost:8080/api/v1';
@@ -32,7 +32,7 @@ async function fetchData(url, method = 'GET', body = null) {
             method: method,
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Basic ${authString}`
+                'Authorization': `Bearer ${authString}`
             },
             body: body ? JSON.stringify(body) : null
         });
